@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Editor de fotos FFV</title>
+<meta name="description" content="Dê cara de filme às suas fotos: light leak, granulado, borda, formato, data laranja de câmera e logo ALT. Tudo no navegador, sem enviar a foto.">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<meta name="tdm-policy" content="/.well-known/tdmrep.json">
+<meta name="theme-color" content="#273036">
+<link rel="icon" type="image/png" sizes="128x128" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/favicon.png">
+<link rel="preload" href="assets/fonts/KFO7CnqEu92Fr1ME7kSn66aGLdTylUAMa3yUBA.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="page-editor">
+<header class="head-main" id="topo">
+  <div class="container head-row">
+    <button class="btn-hamburger" data-open="nav-drawer" aria-label="Menu"><span class="ico ico-bars " aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M2 6h17M2 14h24M2 22h17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></span></button>
+    <h1 class="logo-h1"><a class="logo" href="#topo"><img src="assets/img/logo-ffv.webp" alt="FFV" width="150" height="60"></a></h1>
+    <p class="head-note"><span class="ico ico-lock " aria-hidden="true"><svg viewBox="0 0 22 22"><rect x="4" y="9.5" width="14" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 9.5V7a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="14.5" r="1.4" fill="currentColor"/></svg></span><span>Sua foto nunca sai do seu aparelho</span></p>
+    <label class="btn btn-primary head-upload" for="file-input"><span class="ico ico-upload " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15.5V3.5M7 8.5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 14.5v4a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span>Escolher foto</span></label>
+    <label class="head-upload-mobile" for="file-input" aria-label="Escolher foto"><span class="ico ico-camera " aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M3 8.5a2 2 0 0 1 2-2h3.2l1.6-2.5h6.4l1.6 2.5H21a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="13.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span></label>
+  </div>
+  <section class="main-menu"><nav aria-label="Menu principal"><ul class="nav-list"><li class="nav-item"><a class="nav-link" href="#topo">INÍCIO</a></li><li class="nav-item"><a class="nav-link" href="#editor">EDITOR</a></li><li class="nav-item"><a class="nav-link" href="#como-funciona">COMO FUNCIONA</a></li><li class="nav-item"><a class="nav-link" href="#privacidade">PRIVACIDADE</a></li><li class="nav-item"><a class="nav-link" href="https://www.festivalfv.com.br/" target="_blank" rel="noopener">SITE DO FFV</a></li></ul></nav></section>
+</header>
+<main>
+  <section class="page-header"><div class="container page-header-row">
+    <div><h2 class="text-heading">Editor de fotos FFV</h2><p class="page-sub">Light leak, grão de filme, data laranja e logo ALT, direto no seu navegador.</p></div>
+  </div></section>
+  <section class="section-editor" id="editor"><div class="container editor-row">
+    <div class="preview-col">
+      <div class="preview-sticky">
+        <div class="preview-box js-preview-box" aria-busy="false">
+          <label class="dropzone js-dropzone" for="file-input" aria-busy="false">
+            <span class="ico ico-upload drop-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 15.5V3.5M7 8.5l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 14.5v4a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+            <strong>Escolha ou arraste uma foto aqui</strong>
+            <span>JPG, PNG ou WEBP. A foto fica só no seu aparelho.</span>
+            <span class="btn btn-primary drop-btn">Escolher foto</span>
+            <span class="drop-busy js-drop-busy" role="status" hidden>Abrindo a foto…</span>
+          </label>
+          <canvas class="preview-canvas js-preview" hidden aria-label="Prévia da foto editada"></canvas>
+        </div>
+      </div>
+      <input type="file" id="file-input" class="sr-only" accept="image/*">
+      <div class="preview-extra">
+        <p class="preview-hint js-hint" hidden>Arraste o logo ALT para mudar a posição. Fora do logo, arrastar ajusta o enquadramento.</p>
+        <div class="preview-actions js-actions" hidden>
+          <button type="button" class="btn btn-outline js-change"><span class="ico ico-camera " aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M3 8.5a2 2 0 0 1 2-2h3.2l1.6-2.5h6.4l1.6 2.5H21a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="13.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>Trocar foto</span></button>
+          <button type="button" class="btn btn-outline js-reset"><span class="ico ico-reset " aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10a6 6 0 1 0 1.8-4.3M4 3.5v3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Limpar efeitos</span></button>
+          <button type="button" class="btn btn-primary js-download"><span class="ico ico-download " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v12M7 10.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 15.5v3a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="js-dl-label">Baixar JPG</span></button>
+        </div>
+        <p class="out-info js-out-info" hidden></p>
+        <p class="out-note js-fx-note" role="status" hidden></p>
+        <div class="notices">
+          <p class="form-warn js-warn" role="status" hidden></p>
+          <div class="undo-bar js-undo" role="status" hidden><span class="js-undo-msg">Efeitos limpos.</span> <button type="button" class="btn-link js-undo-btn">Desfazer</button></div>
+          <p class="form-alert js-error" role="alert" hidden></p>
+        </div>
+      </div>
+    </div>
+    <aside class="tools-col" aria-label="Ajustes da foto">
+      <section class="tool-box is-open" id="tool-leak">
+    <h3 class="tool-title"><button type="button" class="tool-toggle" aria-expanded="true">Light leak<span class="ico ico-chevron-down tool-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 5.5 8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+    <div class="tool-body"><div class="fx-bar" data-multi-only hidden><span class="fx-label js-fx-label">Efeitos da foto 1</span>
+  <button type="button" class="btn btn-outline btn-small js-fx-all">Aplicar em todas</button><span class="fx-msg js-fx-msg" role="status"></span></div><p class="tool-help">Vazamento de luz, como no filme que queima na ponta do rolo.</p>
+        <div class="leak-grid"><button type="button" class="leak-tile is-active" data-leak="none" aria-pressed="true">
+    <canvas width="96" height="96" aria-hidden="true"></canvas><span>Nenhum</span></button><button type="button" class="leak-tile" data-leak="lateral" aria-pressed="false">
+    <canvas width="96" height="96" aria-hidden="true"></canvas><span>Lateral</span></button><button type="button" class="leak-tile" data-leak="canto" aria-pressed="false">
+    <canvas width="96" height="96" aria-hidden="true"></canvas><span>Canto quente</span></button><button type="button" class="leak-tile" data-leak="faixa" aria-pressed="false">
+    <canvas width="96" height="96" aria-hidden="true"></canvas><span>Faixa</span></button><button type="button" class="leak-tile" data-leak="queimado" aria-pressed="false">
+    <canvas width="96" height="96" aria-hidden="true"></canvas><span>Queimado</span></button><button type="button" class="leak-tile" data-leak="por-do-sol" aria-pressed="false">
+    <canvas width="96" height="96" aria-hidden="true"></canvas><span>Pôr do sol</span></button><button type="button" class="leak-tile" data-leak="duplo" aria-pressed="false">
+    <canvas width="96" height="96" aria-hidden="true"></canvas><span>Duplo</span></button><button type="button" class="leak-tile" data-leak="arco-iris" aria-pressed="false">
+    <canvas width="96" height="96" aria-hidden="true"></canvas><span>Arco-íris</span></button></div><div class="range-row"><label for="leak-amount">Intensidade</label>
+  <input type="range" id="leak-amount" min="0" max="100" value="70"><output for="leak-amount" data-unit="%">70%</output></div></div></section>
+      <section class="tool-box" id="tool-grain">
+    <h3 class="tool-title"><button type="button" class="tool-toggle" aria-expanded="false">Granulado<span class="ico ico-chevron-down tool-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 5.5 8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+    <div class="tool-body"><div class="fx-bar" data-multi-only hidden><span class="fx-label js-fx-label">Efeitos da foto 1</span>
+  <button type="button" class="btn btn-outline btn-small js-fx-all">Aplicar em todas</button><span class="fx-msg js-fx-msg" role="status"></span></div><div class="range-row"><label for="grain-amount">Intensidade</label>
+  <input type="range" id="grain-amount" min="0" max="100" value="0"><output for="grain-amount" data-unit="%">0%</output></div>
+        <div class="field-label">Tamanho do grão</div><div class="chips" role="radiogroup" data-group="grainSize"><button type="button" class="chip" role="radio" aria-checked="false" data-value="fino">Fino</button><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="medio">Médio</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="grosso">Grosso</button></div></div></section>
+      <section class="tool-box" id="tool-film">
+    <h3 class="tool-title"><button type="button" class="tool-toggle" aria-expanded="false">Borda de filme<span class="ico ico-chevron-down tool-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 5.5 8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+    <div class="tool-body"><div class="fx-bar" data-multi-only hidden><span class="fx-label js-fx-label">Efeitos da foto 1</span>
+  <button type="button" class="btn btn-outline btn-small js-fx-all">Aplicar em todas</button><span class="fx-msg js-fx-msg" role="status"></span></div><p class="tool-help">A moldura de um negativo escaneado em volta da foto. Começa desligada.</p>
+        <div class="film-grid"><button type="button" class="film-tile is-active" data-film="none" aria-pressed="true">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>Nenhuma</span></button><button type="button" class="film-tile" data-film="real35" aria-pressed="false">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>35 mm real</span></button><button type="button" class="film-tile" data-film="neg" aria-pressed="false">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>Negativo</span></button><button type="button" class="film-tile" data-film="risc35" aria-pressed="false">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>35 mm riscado</span></button><button type="button" class="film-tile" data-film="mm16" aria-pressed="false">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>16 mm</span></button><button type="button" class="film-tile" data-film="p8" aria-pressed="false">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>Projetor 8 mm</span></button><button type="button" class="film-tile" data-film="scanner" aria-pressed="false">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>Scanner</span></button><button type="button" class="film-tile" data-film="6x6" aria-pressed="false">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>6×6</span></button></div>
+        <div data-film-opt="vari" hidden><div class="field-label">Variação</div><div class="chips" role="radiogroup" data-group="scan.vari"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="0">Cacto</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="1">27A</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="2">Rosa</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="3">Ciano</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="4">Luz</button></div></div></div></section>
+      <section class="tool-box" id="tool-defects">
+    <h3 class="tool-title"><button type="button" class="tool-toggle" aria-expanded="false">Defeitos de filme<span class="ico ico-chevron-down tool-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 5.5 8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+    <div class="tool-body"><div class="fx-bar" data-multi-only hidden><span class="fx-label js-fx-label">Efeitos da foto 1</span>
+  <button type="button" class="btn btn-outline btn-small js-fx-all">Aplicar em todas</button><span class="fx-msg js-fx-msg" role="status"></span></div><p class="tool-help">Poeira, brilho, vinheta e desbotado de filme velho. Tudo começa desligado.</p>
+        <div class="range-row"><label for="scan-dust">Poeira e arranhões</label>
+  <input type="range" id="scan-dust" min="0" max="100" value="0"><output for="scan-dust" data-unit="%">0%</output></div>
+        <button type="button" class="btn-link dust-seed js-dust-seed">Sortear defeitos</button>
+        <div class="range-row"><label for="scan-halation">Brilho vermelho (halation)</label>
+  <input type="range" id="scan-halation" min="0" max="100" value="0"><output for="scan-halation" data-unit="%">0%</output></div>
+        <div class="range-row"><label for="scan-vignette">Vinheta</label>
+  <input type="range" id="scan-vignette" min="0" max="100" value="0"><output for="scan-vignette" data-unit="%">0%</output></div>
+        <div class="range-row"><label for="scan-fade">Desbotado</label>
+  <input type="range" id="scan-fade" min="0" max="100" value="0"><output for="scan-fade" data-unit="%">0%</output></div>
+        <div class="range-row"><label for="scan-burn">Ponta queimada</label>
+  <input type="range" id="scan-burn" min="0" max="100" value="0"><output for="scan-burn" data-unit="%">0%</output></div></div></section>
+      <section class="tool-box" id="tool-frame">
+    <h3 class="tool-title"><button type="button" class="tool-toggle" aria-expanded="false">Moldura<span class="ico ico-chevron-down tool-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 5.5 8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+    <div class="tool-body"><p class="tool-help">Junte 2 a 4 fotos numa imagem só: tira de cabine, grade ou 2 fotos. Para editar uma foto só, deixe em "1 foto".</p>
+        <div class="frame-grid"><button type="button" class="frame-tile is-active" data-layout="single" aria-pressed="true">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>1 foto</span></button><button type="button" class="frame-tile" data-layout="strip" aria-pressed="false">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>Tira de cabine</span></button><button type="button" class="frame-tile" data-layout="grid" aria-pressed="false">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>Grade 2×2</span></button><button type="button" class="frame-tile" data-layout="diptych" aria-pressed="false">
+    <canvas width="140" height="140" aria-hidden="true"></canvas><span>2 fotos</span></button></div>
+        <div data-lopt="strip" hidden><div class="field-label">Quantas fotos</div><div class="chips" role="radiogroup" data-group="layout.count"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="3">3 fotos</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="4">4 fotos</button></div></div>
+        <div data-lopt="grid" hidden><div class="field-label">Formato</div><div class="chips" role="radiogroup" data-group="layout.gridFmt"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="1:1">1:1</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="4:5">4:5</button></div></div>
+        <div data-lopt="diptych" hidden><div class="field-label">Disposição</div><div class="chips" role="radiogroup" data-group="layout.orient"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="side">Lado a lado</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="stack">Empilhadas</button></div>
+          <div class="field-label">Formato</div><div class="chips" role="radiogroup" data-group="layout.dipFmt"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="4:5">4:5</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="3:2">3:2</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="9:16">9:16 (stories)</button></div></div>
+        <div data-lopt="multi" hidden>
+          <div class="field-label">Cor do fundo</div><div class="chips" role="radiogroup" data-group="layout.bg"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="branca">Branco</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="creme">Creme</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="preta">Preto</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="laranja">Laranja ALT</button></div>
+          <div class="range-row"><label for="layout-gap">Espaço</label>
+  <input type="range" id="layout-gap" min="0" max="10" value="3"><output for="layout-gap" data-unit="%">3%</output></div>
+          <div class="range-row"><label for="layout-margin">Margem</label>
+  <input type="range" id="layout-margin" min="0" max="15" value="4"><output for="layout-margin" data-unit="%">4%</output></div>
+          <div class="field-label js-slot-label">Foto 1 selecionada</div>
+          <div class="slot-bar">
+            <button type="button" class="btn btn-outline btn-small js-slot-replace"><span class="ico ico-camera " aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M3 8.5a2 2 0 0 1 2-2h3.2l1.6-2.5h6.4l1.6 2.5H21a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="13.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span class="js-slot-replace-txt">Trocar foto desta posição</span></button>
+            <button type="button" class="btn btn-outline btn-small btn-arrow js-slot-left" aria-label="Mover para a posição anterior">←</button>
+            <button type="button" class="btn btn-outline btn-small btn-arrow js-slot-right" aria-label="Mover para a próxima posição">→</button>
+          </div>
+          <p class="tool-help slot-help">Toque num espaço da prévia para selecionar. Arraste a foto dentro do espaço para enquadrar; o zoom vale para a foto selecionada.</p>
+        </div></div></section>
+      <section class="tool-box" id="tool-format">
+    <h3 class="tool-title"><button type="button" class="tool-toggle" aria-expanded="false">Formato e tamanho<span class="ico ico-chevron-down tool-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 5.5 8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+    <div class="tool-body"><div data-single-only><div class="field-label">Formato</div>
+        <div class="chips" role="radiogroup" data-group="format"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="original">Original</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="1:1">1:1</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="4:5">4:5</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="3:2">3:2</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="9:16">9:16 (stories)</button></div></div>
+        <p class="tool-help" data-multi-only hidden>Com várias fotos o formato vem da moldura. O tamanho abaixo continua valendo para a imagem inteira.</p>
+        <div class="range-row"><label for="zoom">Zoom</label>
+  <input type="range" id="zoom" min="100" max="300" value="100"><output for="zoom" data-unit="%">100%</output></div>
+        <div class="field-label">Tamanho para baixar (lado maior)</div>
+        <div class="chips" role="radiogroup" data-group="size"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="original">Original</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="3000">3000 px</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="2048">2048 px</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="1600">1600 px</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="1080">1080 px</button></div></div></section>
+      <section class="tool-box" id="tool-border">
+    <h3 class="tool-title"><button type="button" class="tool-toggle" aria-expanded="false">Margem lisa<span class="ico ico-chevron-down tool-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 5.5 8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+    <div class="tool-body"><div class="chips" role="radiogroup" data-group="border"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="none">Sem margem</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="branca">Branca</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="creme">Creme</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="preta">Preta</button></div>
+        <div class="range-row"><label for="border-width">Espessura</label>
+  <input type="range" id="border-width" min="1" max="15" value="5"><output for="border-width" data-unit="%">5%</output></div>
+        <div class="field-label">Estilo</div><div class="chips" role="radiogroup" data-group="borderStyle"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="igual">Igual nos lados</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="polaroid">Mais grossa embaixo</button></div></div></section>
+      <section class="tool-box" id="tool-date">
+    <h3 class="tool-title"><button type="button" class="tool-toggle" aria-expanded="false">Data na foto<span class="ico ico-chevron-down tool-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 5.5 8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+    <div class="tool-body"><label class="switch"><input type="checkbox" id="date-on"><span class="switch-track"></span><span class="switch-label">Mostrar a data</span></label>
+        <div class="field-label">Data</div>
+        <div class="date-row"><input type="date" id="date-value" class="form-control"><span class="tool-help js-date-source"></span></div>
+        <div class="field-label">Jeito de escrever</div>
+        <div class="chips" role="radiogroup" data-group="dateFmt"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="yy">'26 12 03</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="dmy">03 12 '26</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="full">03 12 2026</button></div>
+        <div class="field-label">Canto</div><div class="chips" role="radiogroup" data-group="datePos"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="br">Direito</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="bl">Esquerdo</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="c">Centro</button></div><div class="range-row"><label for="date-size">Tamanho</label>
+  <input type="range" id="date-size" min="30" max="150" value="100"><output for="date-size" data-unit="%">100%</output></div></div></section>
+      <section class="tool-box" id="tool-logo">
+    <h3 class="tool-title"><button type="button" class="tool-toggle" aria-expanded="false">Logo ALT<span class="ico ico-chevron-down tool-caret" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M2.5 5.5 8 11l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button></h3>
+    <div class="tool-body"><label class="switch"><input type="checkbox" id="logo-on"><span class="switch-track"></span><span class="switch-label">Colocar o logo ALT</span></label>
+        <div class="field-label">Posição</div>
+        <div class="chips" role="radiogroup" data-group="logoPos"><button type="button" class="chip" role="radio" aria-checked="false" data-value="bl">Inferior esquerdo</button><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="br">Inferior direito</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="c">Centro</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="free">Livre (arraste na foto)</button></div>
+        <div class="field-label">Cor</div><div class="chips" role="radiogroup" data-group="logoColor"><button type="button" class="chip is-active" role="radio" aria-checked="true" data-value="#ffffff">Branco</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="#181818">Preto</button><button type="button" class="chip" role="radio" aria-checked="false" data-value="#ff8a1c">Laranja</button></div>
+        <div class="range-row"><label for="logo-size">Tamanho</label>
+  <input type="range" id="logo-size" min="8" max="45" value="20"><output for="logo-size" data-unit="%">20%</output></div><div class="range-row"><label for="logo-opacity">Opacidade</label>
+  <input type="range" id="logo-opacity" min="20" max="100" value="90"><output for="logo-opacity" data-unit="%">90%</output></div></div></section>
+    </aside>
+  </div></section>
+  <div class="mobile-bar js-mobile-bar" hidden>
+    <button type="button" class="btn btn-outline btn-aux js-change" aria-label="Trocar foto"><span class="ico ico-camera " aria-hidden="true"><svg viewBox="0 0 26 26"><path d="M3 8.5a2 2 0 0 1 2-2h3.2l1.6-2.5h6.4l1.6 2.5H21a2 2 0 0 1 2 2V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="13" cy="13.5" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span>Trocar</span></button>
+    <button type="button" class="btn btn-outline btn-aux js-reset" aria-label="Limpar efeitos"><span class="ico ico-reset " aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 10a6 6 0 1 0 1.8-4.3M4 3.5v3h3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Limpar</span></button>
+    <button type="button" class="btn btn-primary btn-main js-download"><span class="ico ico-download " aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.5v12M7 10.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 15.5v3a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="js-dl-label">Baixar JPG</span></button></div>
+  <section class="section-how" id="como-funciona"><div class="container">
+    <div class="section-title"><h2 class="text-heading">COMO FUNCIONA</h2><span class="title-line"></span></div>
+    <div class="steps"><div class="step"><span class="step-num">1</span><h3 class="step-title">Escolha a foto</h3><p>Toque em “Escolher foto” ou arraste a imagem para a área da prévia.</p></div><div class="step"><span class="step-num">2</span><h3 class="step-title">Dê a cara de filme</h3><p>Light leak, granulado, borda de filme, margem lisa, formato, a data laranja de câmera e o logo ALT. Tudo aparece na hora.</p></div><div class="step"><span class="step-num">3</span><h3 class="step-title">Baixe em JPG</h3><p>Escolha o tamanho e baixe a foto pronta para postar ou imprimir.</p></div></div>
+  </div></section>
+  <section class="section-newsletter" id="privacidade"><div class="container nl-row">
+    <h3 class="nl-heading"><span class="ico ico-lock " aria-hidden="true"><svg viewBox="0 0 22 22"><rect x="4" y="9.5" width="14" height="10" rx="1.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.2 9.5V7a3.8 3.8 0 0 1 7.6 0v2.5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="14.5" r="1.4" fill="currentColor"/></svg></span><span>Sua foto nunca sai do seu aparelho</span></h3>
+    <p class="privacy-text">O editor roda inteiro no seu navegador: a foto não é enviada para nenhum servidor e não fica guardada.</p>
+  </div></section>
+</main>
+<footer class="main-foot">
+  <div class="container">
+    <div class="foot-row">
+      <div class="foot-col foot-brand">
+        <a class="logo" href="#topo"><img src="assets/img/logo-ffv.webp" alt="FFV" width="150" height="60" loading="lazy"></a>
+        <div class="social"><a class="social-icon" href="https://instagram.com/festivaldefilmesvencidos" target="_blank" rel="noopener" aria-label="Instagram"><span class="ico ico-instagram " aria-hidden="true"><svg viewBox="0 0 28 28"><rect x="3" y="3" width="22" height="22" rx="6.2" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="14" cy="14" r="5.1" fill="none" stroke="currentColor" stroke-width="2.3"/><circle cx="20.3" cy="7.8" r="1.5" fill="currentColor"/></svg></span></a><a class="social-icon" href="https://www.facebook.com/festivaldefilmesvencidos" target="_blank" rel="noopener" aria-label="Facebook"><span class="ico ico-facebook " aria-hidden="true"><svg viewBox="0 0 28 28"><path d="M15.6 26V15.1h3.6l.6-4.3h-4.2V8.1c0-1.2.4-2.1 2.1-2.1H20V2.2a29 29 0 0 0-3.3-.2c-3.2 0-5.4 2-5.4 5.6v3.2H7.7v4.3h3.6V26z" fill="currentColor"/></svg></span></a></div>
+      </div>
+      <div class="foot-col"><h3 class="foot-title m-hide">Navegação</h3><ul class="foot-menu"><li class="m-hide"><a href="#topo">Início</a></li><li class="m-hide"><a href="#editor">Editor</a></li><li><a href="#como-funciona">Como funciona</a></li><li><a href="#privacidade">Privacidade</a></li><li><a href="https://www.festivalfv.com.br/" target="_blank" rel="noopener">Site do FFV<span class="m-only"> ↗</span></a></li></ul></div>
+      <div class="foot-col"><h3 class="foot-title m-hide">Entre em contato</h3><ul class="contact-info">
+        <li><span class="ico ico-whatsapp ci" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.4 28.6l6.4-1.7A12.7 12.7 0 1 0 16 3.2zm0 23.2a10.5 10.5 0 0 1-5.4-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.5 10.5 0 1 1 16 26.4zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-2.5-1.6 9.6 9.6 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z" fill="currentColor"/></svg></span><a href="https://wa.me/5531992900051" target="_blank" rel="noopener"><span class="m-only">WhatsApp </span>(31) 99290-0051</a></li>
+        <li><span class="ico ico-envelope ci" aria-hidden="true"><svg viewBox="0 0 22 22"><rect x="2" y="4.5" width="18" height="13" rx="1.3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m2.6 5.4 8.4 6.6 8.4-6.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><a href="mailto:contato@festivalfv.com.br">contato@festivalfv.com.br</a></li>
+        <li class="ci-addr"><span class="ico ico-store ci" aria-hidden="true"><svg viewBox="0 0 22 22"><path d="M2.5 8.3 4.1 3h13.8l1.6 5.3M2.5 8.3h17M2.5 8.3v1a2.2 2.2 0 0 0 4.3 0 2.2 2.2 0 0 0 4.2 0 2.2 2.2 0 0 0 4.2 0 2.2 2.2 0 0 0 4.3 0v-1M3.6 11.2V20h14.8v-8.8M8.6 20v-5h4.8v5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg></span><span>R. Sergipe, 779 A, Savassi - Belo Horizonte - MG, <span class="nowrap">30130-171</span></span></li></ul></div>
+      <div class="foot-col foot-pay m-hide"><h3 class="foot-title">Privacidade</h3>
+        <p class="foot-text">As fotos são editadas no seu próprio navegador. Nada é enviado para servidores, e nada fica guardado depois que você fecha a página.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom"><div class="container foot-bottom-row">
+    <div class="copy"><div class="m-hide">FFV</div><div class="copy-small">©2026. FFV - Festival de filmes vencidos - 17707740000165. Todos os direitos reservados.</div></div>
+  </div></div>
+</footer>
+<div class="drawer drawer-left" id="nav-drawer" aria-hidden="true">
+    <div class="drawer-head"><span class="drawer-title">Menu</span><button class="drawer-close" data-close aria-label="Fechar"><span class="ico ico-times " aria-hidden="true"><svg viewBox="0 0 16 16"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span></button></div>
+    <div class="drawer-body"><ul class="mnav"><li class="mnav-item"><a href="#topo" data-close>Início</a></li><li class="mnav-item"><a href="#editor" data-close>Editor</a></li><li class="mnav-item"><a href="#como-funciona" data-close>Como funciona</a></li><li class="mnav-item"><a href="#privacidade" data-close>Privacidade</a></li><li class="mnav-item"><a href="https://www.festivalfv.com.br/" target="_blank" rel="noopener">Site do FFV</a></li></ul></div>
+  </div>
+  <div class="backdrop" data-close></div>
+<div class="save-layer js-save-layer" role="dialog" aria-modal="true" aria-label="Salvar foto" hidden><p>Toque e segure a foto para salvar</p><img class="js-save-img" alt="Foto pronta"><button type="button" class="btn btn-primary js-save-share" hidden>Compartilhar / Salvar em Fotos</button><button type="button" class="btn js-save-close">Fechar</button></div>
+<span class="btn-whatsapp" aria-hidden="true" hidden><span class="ico ico-whatsapp " aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.4 28.6l6.4-1.7A12.7 12.7 0 1 0 16 3.2zm0 23.2a10.5 10.5 0 0 1-5.4-1.5l-.4-.2-3.8 1 1-3.7-.2-.4A10.5 10.5 0 1 1 16 26.4zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1a8.6 8.6 0 0 1-2.5-1.6 9.6 9.6 0 0 1-1.8-2.2c-.2-.3 0-.5.1-.7l.5-.6.3-.5a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.8.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.4z" fill="currentColor"/></svg></span></span>
+<script src="editor.js" defer></script>
+</body>
+</html>

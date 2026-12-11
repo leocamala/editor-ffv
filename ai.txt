@@ -1,0 +1,5 @@
+# ai.txt - FFV - Festival de Filmes Vencidos
+# Todo o conteúdo deste site (código, design, imagens, fontes e textos) é protegido por direitos autorais.
+# É PROIBIDO treinar modelos de IA, raspar (scraping), minerar texto e dados, copiar ou reproduzir este conteúdo com IA.
+User-Agent: *
+Disallow: /

@@ -1,0 +1,19 @@
+Copyright (c) 2026 FFV - Festival de Filmes Vencidos. Todos os direitos reservados.
+
+Este software, incluindo o código-fonte, os arquivos gerados, as imagens, as fontes,
+o design e os textos (o "Material"), é propriedade exclusiva da FFV - Festival de
+Filmes Vencidos. Nenhuma licença é concedida, expressa ou implícita.
+
+É PROIBIDO, sem autorização prévia e por escrito da FFV:
+  1. copiar, modificar, publicar, distribuir, sublicenciar ou vender o Material;
+  2. usar o código, os assets ou o design em outros produtos ou sites;
+  3. usar o Material para treinar, ajustar ou avaliar modelos de inteligência
+     artificial ou aprendizado de máquina;
+  4. fazer mineração de texto e dados (TDM), raspagem (scraping) ou indexação
+     automatizada do Material. Os direitos de TDM ficam reservados (W3C TDMRep).
+
+Terceiros: alguns scans de filme incluídos em src/assets/scan são de terceiros e
+seguem as licenças de origem deles, não esta licença. Veja
+LICENCAS_TERCEIROS.md (nesta pasta).
+
+O Material é fornecido "como está", sem garantia de qualquer tipo.
