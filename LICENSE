@@ -12,8 +12,8 @@ Filmes Vencidos. Nenhuma licença é concedida, expressa ou implícita.
   4. fazer mineração de texto e dados (TDM), raspagem (scraping) ou indexação
      automatizada do Material. Os direitos de TDM ficam reservados (W3C TDMRep).
 
-Terceiros: alguns scans de filme incluídos em src/assets/scan são de terceiros e
-seguem as licenças de origem deles, não esta licença. Veja
-LICENCAS_TERCEIROS.md (nesta pasta).
+Terceiros: alguns scans de filme (pasta assets/scan) e a fonte Roboto (pasta
+assets/fonts) são de terceiros e seguem as licenças de origem deles, não esta
+licença. Veja LICENCAS_TERCEIROS.md.
 
 O Material é fornecido "como está", sem garantia de qualquer tipo.
